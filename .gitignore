@@ -1,0 +1,55 @@
+# Data and credentials generated at runtime
+accounts*.json
+settings.json
+.local-state*
+browser-capabilities.json
+profiles/
+backups/
+bound-extensions/
+desktop-data/
+logs/
+extension/config.js
+**/Cookies
+**/Login Data
+**/Local State
+.env*
+*.log
+*.bak
+*.tmp
+*.key
+*.pem
+*.pfx
+*.csv
+*.tsv
+*.sqlite*
+*.db
+*.zip
+# Interpreters, caches and build output
+runtime/
+work/
+.venv/
+__pycache__/
+*.py[cod]
+*.nupkg
+*.dll
+*.exe
+*.pdb
+/desktop/AccountHelper.ico
+/desktop/LICENSE.txt
+/desktop/NOTICE.txt
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Ignore ad-hoc screenshots and copied exports outside the documented preview.
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+!docs/preview.png
+*.7z
+*.rar
+*.json
+!extension/manifest.json

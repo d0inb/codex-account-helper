@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Codex Account Helper",
+  "version": "1.0.0",
+  "description": "仅为当前独立窗口绑定的本人账号提供本地验证码与点击填表。",
+  "permissions": ["clipboardWrite"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{
+    "matches": [
+      "https://auth.openai.com/*",
+      "https://auth0.openai.com/*",
+      "https://login.openai.com/*",
+      "https://chatgpt.com/*",
+      "https://chat.openai.com/*",
+      "https://platform.openai.com/*"
+    ],
+    "js": ["content.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }],
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:*"}
+}

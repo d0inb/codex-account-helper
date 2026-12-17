@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Codex 账号管家 · 空间分区</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 6 5.5 5 4.5-8 4.5 8L22 6l-2.5 13h-15zM5 16h14"/></symbol>
+    <symbol id="i-member" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21v-1.5c0-4.4 4.4-6 9-6s9 1.6 9 6V21z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10h18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.25"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L10 14m10 0v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="4" d="M4.5 12h.01M12 12h.01M19.5 12h.01"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.9 6.2M20 4v7h-7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10 2h4l.6 2.6 2.1 1.2 2.5-.7 2 3.5-1.9 1.9v3l1.9 1.9-2 3.5-2.5-.7-2.1 1.2L14 22h-4l-.6-2.6-2.1-1.2-2.5.7-2-3.5 1.9-1.9v-3L2.8 8.6l2-3.5 2.5.7 2.1-1.2z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  </svg>
+
+  <header id="pinned">
+    <div class="frame topbar">
+      <h1><span class="logo"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Codex 账号管家</h1>
+      <div class="search-box" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="search" placeholder="搜索邮箱、编号、空间或备注" aria-label="搜索邮箱、编号、空间或备注" aria-keyshortcuts="Control+k Meta+k" autocomplete="off" spellcheck="false" maxlength="1000">
+        <kbd>Ctrl K</kbd>
+        <button id="clear-search" class="icon-btn" aria-label="清空搜索" title="清空搜索（Esc）" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <nav aria-label="常用操作">
+        <button id="show-import" class="outline">批量导入</button>
+        <button id="show-oauth" class="primary">Cockpit 授权</button>
+        <button id="show-settings" class="icon-btn" title="服务状态与使用说明" aria-label="服务状态与使用说明"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+      </nav>
+    </div>
+    <div class="control-band">
+      <div class="frame toolbar">
+        <div class="overview">
+          <h2>空间分区</h2><span id="space-count">0 个空间</span>
+          <div class="legend"><svg class="icon crown" aria-hidden="true"><use href="#i-crown"/></svg>所有者
+            <svg class="icon member" aria-hidden="true"><use href="#i-member"/></svg>成员</div>
+        </div>
+        <div class="filters">
+          <select id="jump" aria-label="跳转空间" title="跳转并查看完整空间"><option value="">跳转空间</option></select>
+          <select id="filter" aria-label="筛选状态"><option value="">全部状态</option><option>正常</option><option>待授权</option><option>已失效</option></select>
+          <button id="collapse-all" class="text-btn">全部收起</button>
+          <button id="refresh" class="icon-btn" title="刷新账号与服务状态" aria-label="刷新账号与服务状态"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="results" class="frame" hidden>
+      <div id="email-lookup-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <button id="reset" class="text-btn">清除筛选</button>
+    </div>
+  </header>
+  <main class="frame">
+    <div id="accounts" class="account-list" aria-label="账号列表"></div>
+    <section id="empty" class="empty" hidden><h2></h2><p></p><button id="empty-action" class="outline"></button></section>
+  </main>
+  <footer class="frame">
+    <span id="count">正在读取本机账号…</span>
+    <span id="connection-state">127.0.0.1</span>
+    <button id="footer-settings" class="text-btn">服务与帮助</button>
+  </footer>
+
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <div class="dialog-head"><h2 id="account-title">账号详情</h2><button class="icon-btn close" aria-label="关闭账号详情"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="account-content"></div>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <div class="dialog-head"><h2 id="import-title">批量导入账号</h2><button class="icon-btn close" aria-label="关闭导入窗口"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="muted">每行一个账号，依次填写邮箱、密码和 2FA 密钥。支持 ----、竖线、逗号、Tab 和空格，也可用 otpauth:// 链接作为密钥。</p>
+    <textarea id="import-text" rows="7" spellcheck="false" autocomplete="off" placeholder="邮箱----密码----2FA密钥" aria-label="待导入的账号文本" autofocus></textarea>
+    <p class="hint">重复邮箱会跳过。有格式错误时整批不写入。密码与 2FA 密钥会以明文保存在本机，移除时也会保留明文备份。请仅在个人可信设备上操作。</p>
+    <p class="hint">新账号会先放入「未备注」。在账号详情里填写空间和角色，保存后自动分组。</p>
+    <div id="import-result" role="status" aria-live="polite"></div>
+    <div class="dialog-actions"><button class="close">关闭</button><button id="import" class="primary">导入并保存</button></div>
+  </dialog>
+  <dialog id="oauth-dialog" aria-labelledby="oauth-title">
+    <div class="dialog-head"><h2 id="oauth-title">Cockpit 授权</h2><button class="icon-btn close" aria-label="关闭授权窗口"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <label for="oauth-account">选择账号</label><select id="oauth-account"></select>
+    <label for="oauth">本次授权链接</label>
+    <div class="input-row"><input id="oauth" type="url" placeholder="粘贴 Cockpit 刚生成的完整授权链接" autocomplete="off" spellcheck="false"><button id="clear-url">清空</button></div>
+    <p class="hint">每个账号使用新链接。成功打开后会清空链接。列表中的 ↗ 始终打开 ChatGPT 首页。</p>
+    <div class="dialog-actions"><button class="close">关闭</button><button id="authorize" class="primary">打开 Cockpit 授权</button></div>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head"><h2 id="settings-title">服务与帮助</h2><button class="icon-btn close" aria-label="关闭服务与帮助"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="health"><span id="proxy-state">正在检查 Nano…</span><span id="browser-state">正在检查浏览器…</span></div>
+    <p class="hint" id="desktop-hint" hidden>关闭窗口会收进系统托盘。单击托盘图标可恢复。彻底退出时，本机管理服务也会停止，已打开的专属浏览器窗口会保留。</p>
+    <h3>账号管理</h3>
+    <p class="muted">按 Ctrl + K 随时查找邮箱或编号。点账号行或右侧的「···」编辑备注、状态或查看其他操作。写入“7号空间所有者”或“7号空间成员”并保存，即可创建或加入相应分区。失效账号单独放在最下方。</p>
+    <details class="guide"><summary>第一次使用或插件没出现</summary>
+      <ol><li>确认 Nano 代理已运行。点 ↗ 打开专属窗口，进入 ChatGPT 首页。</li><li>如需授权，点顶部「Cockpit 授权」选择账号，或在账号详情里点「打开 Cockpit 授权」。</li><li>登录页没有悬浮面板时，在账号详情展开「插件设置」，复制插件目录，在对应专属窗口的扩展页开启开发人员模式，加载这个目录，刷新登录页。</li></ol>
+    </details>
+    <p class="hint">服务仅监听 127.0.0.1。账号与 Cookie 保存在本机。账号文件和移除备份含明文密码与 2FA 密钥，请勿分享或同步数据目录。</p>
+    <div class="dialog-actions"><button id="stop" class="danger">停止服务</button><button class="close">关闭</button></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
